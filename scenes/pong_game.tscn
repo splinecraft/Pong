@@ -1,0 +1,85 @@
+[gd_scene load_steps=7 format=3 uid="uid://dppkw4i5mvhf7"]
+
+[ext_resource type="PackedScene" uid="uid://mncx6o0d7l20" path="res://scenes/wall.tscn" id="1_8v2cl"]
+[ext_resource type="PackedScene" uid="uid://b6ro4h2qbre4x" path="res://assets/paddle.tscn" id="1_oa0an"]
+[ext_resource type="PackedScene" uid="uid://dhccamfjmxcps" path="res://scenes/goal.tscn" id="1_p0vad"]
+[ext_resource type="PackedScene" uid="uid://bc4nrmwkur50p" path="res://assets/ball.tscn" id="3_8v2cl"]
+
+[sub_resource type="SystemFont" id="SystemFont_5xnyk"]
+
+[sub_resource type="Theme" id="Theme_ydl0t"]
+RichTextLabel/fonts/normal_font = SubResource("SystemFont_5xnyk")
+
+[node name="PongGame" type="Node2D"]
+
+[node name="Background" type="ColorRect" parent="."]
+custom_minimum_size = Vector2(1920, 1080)
+offset_right = 40.0
+offset_bottom = 40.0
+color = Color(0, 0, 0, 1)
+
+[node name="Centerline" type="ColorRect" parent="."]
+custom_minimum_size = Vector2(1000, 25)
+offset_left = 461.0
+offset_top = 523.0
+offset_right = 1461.0
+offset_bottom = 548.0
+rotation = 1.570338
+pivot_offset = Vector2(500, 12.5)
+size_flags_horizontal = 4
+size_flags_vertical = 4
+color = Color(0.40196836, 0.40196842, 0.40196836, 1)
+
+[node name="LeftGoal" parent="." node_paths=PackedStringArray("player_points") instance=ExtResource("1_p0vad")]
+unique_name_in_owner = true
+position = Vector2(21, 539)
+player_points = NodePath("../RightPlayerPoints")
+
+[node name="RightGoal" parent="." node_paths=PackedStringArray("player_points") instance=ExtResource("1_p0vad")]
+unique_name_in_owner = true
+position = Vector2(1903, 539)
+player_points = NodePath("../LeftPlayerPoints")
+
+[node name="UpperWall" parent="." instance=ExtResource("1_8v2cl")]
+
+[node name="LeftPaddle" parent="." instance=ExtResource("1_oa0an")]
+position = Vector2(69, 301)
+collision_priority = 1.0
+up_action = "move_up_p1"
+down_action = "move_down_p1"
+
+[node name="RightPaddle" parent="." instance=ExtResource("1_oa0an")]
+position = Vector2(1857, 300)
+collision_priority = 1.0
+up_action = "move_up_p2"
+down_action = "move_down_p2"
+
+[node name="LowerWall" parent="." instance=ExtResource("1_8v2cl")]
+position = Vector2(0, 1029)
+
+[node name="Ball" parent="." instance=ExtResource("3_8v2cl")]
+position = Vector2(962, 515)
+
+[node name="RightPlayerPoints" type="RichTextLabel" parent="."]
+unique_name_in_owner = true
+offset_left = 1128.0
+offset_top = 130.0
+offset_right = 1222.0
+offset_bottom = 270.0
+theme = SubResource("Theme_ydl0t")
+theme_override_font_sizes/normal_font_size = 100
+text = "1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LeftPlayerPoints" type="RichTextLabel" parent="."]
+unique_name_in_owner = true
+offset_left = 700.0
+offset_top = 130.0
+offset_right = 794.0
+offset_bottom = 270.0
+theme = SubResource("Theme_ydl0t")
+theme_override_font_sizes/normal_font_size = 100
+text = "1"
+horizontal_alignment = 1
+vertical_alignment = 1

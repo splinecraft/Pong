@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3 uid="uid://mncx6o0d7l20"]
+
+[ext_resource type="Script" uid="uid://cc4uyqs24h0mn" path="res://scenes/wall.gd" id="1_wykyb"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_igji7"]
+size = Vector2(1920, 50)
+
+[node name="Wall" type="StaticBody2D"]
+script = ExtResource("1_wykyb")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+custom_minimum_size = Vector2(1920, 50)
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(960.5, 26)
+shape = SubResource("RectangleShape2D_igji7")

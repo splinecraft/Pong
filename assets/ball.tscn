@@ -1,0 +1,31 @@
+[gd_scene load_steps=4 format=3 uid="uid://bc4nrmwkur50p"]
+
+[ext_resource type="Script" uid="uid://dk0jmj6d6tamd" path="res://assets/ball.gd" id="1_8kf32"]
+[ext_resource type="AudioStream" uid="uid://b8h6oow3353ny" path="res://assets/collect.ogg" id="2_f8axv"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_fvvy2"]
+radius = 29.0
+
+[node name="Ball" type="CharacterBody2D"]
+scale = Vector2(0.6, 0.6)
+motion_mode = 1
+script = ExtResource("1_8kf32")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_fvvy2")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -27.0
+offset_top = -27.0
+offset_right = 27.0
+offset_bottom = 27.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("2_f8axv")
